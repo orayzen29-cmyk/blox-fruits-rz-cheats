@@ -1,0 +1,308 @@
+-- RZ Cheats | Blox Fruits
+repeat wait() until game:IsLoaded()
+wait(1)
+
+local Fluent = loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))()
+
+if game.PlaceId == 2753915549 then World1 = true
+elseif game.PlaceId == 4442272183 then World2 = true
+elseif game.PlaceId == 7449423635 then World3 = true
+else
+    Fluent:Notify({Title="Wrong Game!",Content="This script is for Blox Fruits only",Duration=5})
+    return
+end
+
+_G.Settings = {Main={SelectWeapon="Melee",AutoFarm=false,AutoFarmBoss=false,SelectedBoss=nil},Setting={FarmDistance=35,TweenSpeed=350,FastAttack=true,AutoHaki=true},Stats={AutoMelee=false,AutoDefense=false,AutoFruit=false,AutoSword=false,AutoGun=false},Items={AutoSuperHuman=false,AutoDeathStep=false,AutoElectricClaw=false,AutoDragonTalon=false},Combat={EnablePvP=false,AutoKillPlayer=false},LocalPlayer={InfiniteEnergy=false,WalkOnWater=true,NoClip=false}}
+
+function EquipWeapon(ToolSe)
+    pcall(function()
+        if ToolSe == "Melee" then
+            for i,v in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
+                if v:IsA("Tool") and v.ToolTip == "Melee" then
+                    game.Players.LocalPlayer.Character.Humanoid:EquipTool(v)
+                    return
+                end
+            end
+        elseif ToolSe == "Sword" then
+            for i,v in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
+                if v:IsA("Tool") and v.ToolTip == "Sword" then
+                    game.Players.LocalPlayer.Character.Humanoid:EquipTool(v)
+                    return
+                end
+            end
+        elseif ToolSe == "Fruit" then
+            for i,v in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
+                if v:IsA("Tool") and v.ToolTip == "Blox Fruit" then
+                    game.Players.LocalPlayer.Character.Humanoid:EquipTool(v)
+                    return
+                end
+            end
+        end
+    end)
+end
+
+function AutoHaki()
+    pcall(function()
+        if not game.Players.LocalPlayer.Character:FindFirstChild("HasBuso") then
+            game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("Buso")
+        end
+    end)
+end
+
+function topos(Pos)
+    pcall(function()
+        Distance = (Pos.Position - game.Players.LocalPlayer.Character.HumanoidRootPart.Position).Magnitude
+        Speed = _G.Settings.Setting.TweenSpeed or 350
+        game:GetService("TweenService"):Create(game.Players.LocalPlayer.Character.HumanoidRootPart, TweenInfo.new(Distance/Speed, Enum.EasingStyle.Linear), {CFrame = Pos}):Play()
+    end)
+end
+
+function Attack()
+    pcall(function()
+        local CombatFramework = require(game.Players.LocalPlayer.PlayerScripts.CombatFramework)
+        local CombatFrameworkR = getupvalues(CombatFramework)[2]
+        local RigController = CombatFrameworkR.activeController
+        if RigController then
+            RigController.timeToNextAttack = 0
+            RigController.hitboxMagnitude = 60
+            RigController:attack()
+        end
+        game:GetService("VirtualUser"):CaptureController()
+        game:GetService("VirtualUser"):Button1Down(Vector2.new(1280, 672))
+    end)
+end
+
+spawn(function()
+    while wait(0.1) do
+        if _G.Settings.Setting.FastAttack then Attack() end
+        if _G.Settings.Setting.AutoHaki then AutoHaki() end
+    end
+end)
+
+function CheckQuest()
+    MyLevel = game.Players.LocalPlayer.Data.Level.Value
+    if World1 then
+        if MyLevel <= 9 then Mon,LevelQuest,NameQuest,CFrameQuest,CFrameMon = "Bandit",1,"BanditQuest1",CFrame.new(1059.37,15.44,1550.42),CFrame.new(1045.96,27,1560.82)
+        elseif MyLevel <= 14 then Mon,LevelQuest,NameQuest,CFrameQuest,CFrameMon = "Monkey",1,"JungleQuest",CFrame.new(-1598.08,35.55,153.37),CFrame.new(-1448.51,67.85,11.46)
+        elseif MyLevel <= 29 then Mon,LevelQuest,NameQuest,CFrameQuest,CFrameMon = "Gorilla",2,"JungleQuest",CFrame.new(-1598.08,35.55,153.37),CFrame.new(-1129.88,40.46,-525.42)
+        elseif MyLevel <= 39 then Mon,LevelQuest,NameQuest,CFrameQuest,CFrameMon = "Pirate",1,"BuggyQuest1",CFrame.new(-1141.07,4.1,3831.54),CFrame.new(-1103.51,13.75,3896.09)
+        elseif MyLevel <= 59 then Mon,LevelQuest,NameQuest,CFrameQuest,CFrameMon = "Brute",2,"BuggyQuest1",CFrame.new(-1141.07,4.1,3831.54),CFrame.new(-1140.08,14.8,4322.92)
+        elseif MyLevel <= 74 then Mon,LevelQuest,NameQuest,CFrameQuest,CFrameMon = "Desert Bandit",1,"DesertQuest",CFrame.new(894.48,5.14,4392.43),CFrame.new(924.79,6.44,4481.58)
+        elseif MyLevel <= 89 then Mon,LevelQuest,NameQuest,CFrameQuest,CFrameMon = "Desert Officer",2,"DesertQuest",CFrame.new(894.48,5.14,4392.43),CFrame.new(1608.28,8.61,4371)
+        elseif MyLevel <= 99 then Mon,LevelQuest,NameQuest,CFrameQuest,CFrameMon = "Snow Bandit",1,"SnowQuest",CFrame.new(1389.74,88.15,-1298.9),CFrame.new(1354.34,87.27,-1393.94)
+        else Mon,LevelQuest,NameQuest,CFrameQuest,CFrameMon = "Snowman",2,"SnowQuest",CFrame.new(1389.74,88.15,-1298.9),CFrame.new(1201.64,144.57,-1550.06) end
+    elseif World2 then
+        if MyLevel <= 724 then Mon,LevelQuest,NameQuest,CFrameQuest,CFrameMon = "Raider",1,"Area1Quest",CFrame.new(-429.54,71.76,1836.18),CFrame.new(-728.32,52.77,2345.77)
+        elseif MyLevel <= 774 then Mon,LevelQuest,NameQuest,CFrameQuest,CFrameMon = "Mercenary",2,"Area1Quest",CFrame.new(-429.54,71.76,1836.18),CFrame.new(-1004.32,80.15,1424.61)
+        else Mon,LevelQuest,NameQuest,CFrameQuest,CFrameMon = "Swan Pirate",1,"Area2Quest",CFrame.new(638.43,71.76,918.28),CFrame.new(1068.66,137.61,1322.1) end
+    elseif World3 then
+        if MyLevel <= 1524 then Mon,LevelQuest,NameQuest,CFrameQuest,CFrameMon = "Pirate Millionaire",1,"PiratePortQuest",CFrame.new(-290.07,42.9,5581.58),CFrame.new(-245.99,47.3,5584.1)
+        else Mon,LevelQuest,NameQuest,CFrameQuest,CFrameMon = "Pistol Billionaire",2,"PiratePortQuest",CFrame.new(-290.07,42.9,5581.58),CFrame.new(-187.33,86.23,6013.51) end
+    end
+end
+
+local Window = Fluent:CreateWindow({Title="RZ Cheats | Blox Fruits",SubTitle="by RZ Team",TabWidth=160,Size=UDim2.fromOffset(580,460),Acrylic=true,Theme="Dark",MinimizeKey=Enum.KeyCode.LeftControl})
+
+local Tabs = {
+    Main=Window:AddTab({Title="Main",Icon="home"}),
+    Stats=Window:AddTab({Title="Stats",Icon="trending-up"}),
+    Combat=Window:AddTab({Title="Combat",Icon="sword"}),
+    Items=Window:AddTab({Title="Items",Icon="package"}),
+    Misc=Window:AddTab({Title="Misc",Icon="settings"})
+}
+
+Tabs.Main:AddDropdown("WeaponDropdown",{Title="Select Weapon",Values={"Melee","Sword","Fruit"},Default=1,Callback=function(v) _G.Settings.Main.SelectWeapon=v end})
+Tabs.Main:AddToggle("AutoFarmToggle",{Title="Auto Farm Level",Default=false,Callback=function(v) _G.Settings.Main.AutoFarm=v end})
+
+spawn(function()
+    while wait() do
+        if _G.Settings.Main.AutoFarm then
+            pcall(function()
+                CheckQuest()
+                if not game.Players.LocalPlayer.PlayerGui.Main.Quest.Visible then
+                    topos(CFrameQuest)
+                    if (CFrameQuest.Position-game.Players.LocalPlayer.Character.HumanoidRootPart.Position).Magnitude<=5 then
+                        game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("StartQuest",NameQuest,LevelQuest)
+                    end
+                else
+                    if game.Workspace.Enemies:FindFirstChild(Mon) then
+                        for i,v in pairs(game.Workspace.Enemies:GetChildren()) do
+                            if v.Name==Mon and v:FindFirstChild("HumanoidRootPart") and v:FindFirstChild("Humanoid") and v.Humanoid.Health>0 then
+                                repeat wait()
+                                    AutoHaki()
+                                    EquipWeapon(_G.Settings.Main.SelectWeapon)
+                                    v.HumanoidRootPart.CanCollide=false
+                                    v.Humanoid.WalkSpeed=0
+                                    v.HumanoidRootPart.Size=Vector3.new(60,60,60)
+                                    topos(v.HumanoidRootPart.CFrame*CFrame.new(0,_G.Settings.Setting.FarmDistance,0))
+                                    Attack()
+                                until not _G.Settings.Main.AutoFarm or not v.Parent or v.Humanoid.Health<=0
+                            end
+                        end
+                    else topos(CFrameMon) end
+                end
+            end)
+        end
+    end
+end)
+
+local BossList = World1 and {"The Gorilla King","Bobby","Yeti","Mob Leader","Vice Admiral","Warden","Swan","Magma Admiral","Fishman Lord","Thunder God","Cyborg"} or World2 and {"Diamond","Jeremy","Fajita","Don Swan","Darkbeard","Order","Awakened Ice Admiral"} or {"Stone","Island Empress","Kilo Admiral","Captain Elephant","rip_indra True Form","Longma","Soul Reaper","Cake Queen"}
+
+Tabs.Main:AddParagraph({Title="Boss Farm",Content=""})
+Tabs.Main:AddDropdown("BossDropdown",{Title="Select Boss",Values=BossList,Default=1,Callback=function(v) _G.Settings.Main.SelectedBoss=v end})
+Tabs.Main:AddToggle("AutoFarmBossToggle",{Title="Auto Farm Boss",Default=false,Callback=function(v) _G.Settings.Main.AutoFarmBoss=v end})
+
+spawn(function()
+    while wait() do
+        if _G.Settings.Main.AutoFarmBoss and _G.Settings.Main.SelectedBoss then
+            pcall(function()
+                if game.Workspace.Enemies:FindFirstChild(_G.Settings.Main.SelectedBoss) then
+                    for i,v in pairs(game.Workspace.Enemies:GetChildren()) do
+                        if v.Name==_G.Settings.Main.SelectedBoss and v:FindFirstChild("HumanoidRootPart") and v.Humanoid.Health>0 then
+                            repeat wait()
+                                EquipWeapon(_G.Settings.Main.SelectWeapon)
+                                v.HumanoidRootPart.CanCollide=false
+                                v.Humanoid.WalkSpeed=0
+                                v.HumanoidRootPart.Size=Vector3.new(60,60,60)
+                                topos(v.HumanoidRootPart.CFrame*CFrame.new(0,_G.Settings.Setting.FarmDistance,0))
+                            until not _G.Settings.Main.AutoFarmBoss or not v.Parent or v.Humanoid.Health<=0
+                        end
+                    end
+                elseif game.ReplicatedStorage:FindFirstChild(_G.Settings.Main.SelectedBoss) then
+                    topos(game.ReplicatedStorage:FindFirstChild(_G.Settings.Main.SelectedBoss).HumanoidRootPart.CFrame)
+                end
+            end)
+        end
+    end
+end)
+
+Tabs.Stats:AddToggle("AutoMelee",{Title="Auto Melee",Default=false,Callback=function(v) _G.Settings.Stats.AutoMelee=v end})
+Tabs.Stats:AddToggle("AutoDefense",{Title="Auto Defense",Default=false,Callback=function(v) _G.Settings.Stats.AutoDefense=v end})
+Tabs.Stats:AddToggle("AutoSword",{Title="Auto Sword",Default=false,Callback=function(v) _G.Settings.Stats.AutoSword=v end})
+Tabs.Stats:AddToggle("AutoGun",{Title="Auto Gun",Default=false,Callback=function(v) _G.Settings.Stats.AutoGun=v end})
+Tabs.Stats:AddToggle("AutoFruit",{Title="Auto Fruit",Default=false,Callback=function(v) _G.Settings.Stats.AutoFruit=v end})
+
+spawn(function()
+    while wait() do
+        pcall(function()
+            if _G.Settings.Stats.AutoMelee then game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("AddPoint","Melee",1) end
+            if _G.Settings.Stats.AutoDefense then game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("AddPoint","Defense",1) end
+            if _G.Settings.Stats.AutoSword then game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("AddPoint","Sword",1) end
+            if _G.Settings.Stats.AutoGun then game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("AddPoint","Gun",1) end
+            if _G.Settings.Stats.AutoFruit then game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("AddPoint","Demon Fruit",1) end
+        end)
+    end
+end)
+
+Tabs.Combat:AddToggle("EnablePvP",{Title="Enable PvP",Default=false,Callback=function(v) _G.Settings.Combat.EnablePvP=v end})
+Tabs.Combat:AddToggle("AutoKillPlayer",{Title="Auto Kill Player",Default=false,Callback=function(v) _G.Settings.Combat.AutoKillPlayer=v end})
+
+spawn(function()
+    while wait() do
+        if _G.Settings.Combat.EnablePvP then
+            pcall(function() game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("EnablePvp") end)
+        end
+    end
+end)
+
+spawn(function()
+    while wait() do
+        if _G.Settings.Combat.AutoKillPlayer then
+            pcall(function()
+                for i,v in pairs(game.Players:GetPlayers()) do
+                    if v.Name~=game.Players.LocalPlayer.Name and v.Character and v.Character:FindFirstChild("HumanoidRootPart") and v.Character:FindFirstChild("Humanoid") and v.Character.Humanoid.Health>0 then
+                        repeat wait()
+                            EquipWeapon(_G.Settings.Main.SelectWeapon)
+                            topos(v.Character.HumanoidRootPart.CFrame*CFrame.new(0,5,0))
+                        until not _G.Settings.Combat.AutoKillPlayer or not v.Character or v.Character.Humanoid.Health<=0
+                    end
+                end
+            end)
+        end
+    end
+end)
+
+Tabs.Items:AddToggle("AutoSuperHuman",{Title="Auto Super Human",Default=false,Callback=function(v) _G.Settings.Items.AutoSuperHuman=v end})
+Tabs.Items:AddToggle("AutoDeathStep",{Title="Auto Death Step",Default=false,Callback=function(v) _G.Settings.Items.AutoDeathStep=v end})
+Tabs.Items:AddToggle("AutoElectricClaw",{Title="Auto Electric Claw",Default=false,Callback=function(v) _G.Settings.Items.AutoElectricClaw=v end})
+Tabs.Items:AddToggle("AutoDragonTalon",{Title="Auto Dragon Talon",Default=false,Callback=function(v) _G.Settings.Items.AutoDragonTalon=v end})
+
+spawn(function()
+    while wait() do
+        pcall(function()
+            if _G.Settings.Items.AutoSuperHuman then game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("BuySuperhuman") end
+            if _G.Settings.Items.AutoDeathStep then game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("BuyDeathStep") end
+            if _G.Settings.Items.AutoElectricClaw then game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("BuyElectricClaw") end
+            if _G.Settings.Items.AutoDragonTalon then game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("BuyDragonTalon") end
+        end)
+    end
+end)
+
+local WalkOnWaterConnection
+Tabs.Misc:AddToggle("WalkOnWater",{Title="Walk On Water",Default=true,Callback=function(v) 
+    _G.Settings.LocalPlayer.WalkOnWater=v
+    if v then
+        if WalkOnWaterConnection then WalkOnWaterConnection:Disconnect() end
+        WalkOnWaterConnection = game:GetService("RunService").Heartbeat:Connect(function()
+            pcall(function()
+                if game.Workspace.Map:FindFirstChild("WaterBase-Plane") then
+                    game.Workspace.Map["WaterBase-Plane"].Size = Vector3.new(1000,112,1000)
+                end
+            end)
+        end)
+    else
+        if WalkOnWaterConnection then 
+            WalkOnWaterConnection:Disconnect()
+            WalkOnWaterConnection = nil
+        end
+        pcall(function()
+            if game.Workspace.Map:FindFirstChild("WaterBase-Plane") then
+                game.Workspace.Map["WaterBase-Plane"].Size = Vector3.new(1000,80,1000)
+            end
+        end)
+    end
+end})
+Tabs.Misc:AddToggle("NoClip",{Title="No Clip",Default=false,Callback=function(v) _G.Settings.LocalPlayer.NoClip=v end})
+local InfiniteEnergyConnection
+Tabs.Misc:AddToggle("InfiniteEnergy",{Title="Infinite Energy",Default=false,Callback=function(v) 
+    _G.Settings.LocalPlayer.InfiniteEnergy=v
+    if v then
+        if InfiniteEnergyConnection then InfiniteEnergyConnection:Disconnect() end
+        InfiniteEnergyConnection = game:GetService("RunService").Stepped:Connect(function()
+            pcall(function()
+                local char = game.Players.LocalPlayer.Character
+                if char and char:FindFirstChild("Energy") then
+                    char.Energy.Value = char.Energy.MaxValue
+                end
+            end)
+        end)
+    else
+        if InfiniteEnergyConnection then 
+            InfiniteEnergyConnection:Disconnect()
+            InfiniteEnergyConnection = nil
+        end
+    end
+end})
+Tabs.Misc:AddSlider("TweenSpeed",{Title="Tween Speed",Min=100,Max=500,Default=350,Callback=function(v) _G.Settings.Setting.TweenSpeed=v end})
+Tabs.Misc:AddSlider("FarmDistance",{Title="Farm Distance",Min=10,Max=50,Default=35,Callback=function(v) _G.Settings.Setting.FarmDistance=v end})
+
+
+
+spawn(function()
+    while wait(0.1) do
+        if _G.Settings.LocalPlayer.NoClip and game.Players.LocalPlayer.Character then
+            pcall(function()
+                for i,v in pairs(game.Players.LocalPlayer.Character:GetDescendants()) do
+                    if v:IsA("BasePart") then v.CanCollide=false end
+                end
+            end)
+        end
+    end
+end)
+
+
+
+Tabs.Misc:AddButton({Title="Rejoin Server",Callback=function() game:GetService("TeleportService"):Teleport(game.PlaceId) end})
+Tabs.Misc:AddButton({Title="Hop Server",Callback=function() local x={} for i,v in pairs(game:GetService("HttpService"):JSONDecode(game:HttpGetAsync("https://games.roblox.com/v1/games/"..game.PlaceId.."/servers/Public?sortOrder=Asc&limit=100")).data) do if type(v)=="table" and v.maxPlayers>v.playing and v.id~=game.JobId then x[#x+1]=v.id end end if #x>0 then game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId,x[math.random(1,#x)]) end end})
+
+Fluent:Notify({Title="RZ Cheats",Content="Script loaded successfully!",Duration=5})
